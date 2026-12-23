@@ -935,6 +935,11 @@
 
             if (!res.ok) {
               const errBody = await res.json().catch(() => ({}));
+              if (res.status === 429 && errBody.code === "DEMO_LIMIT") {
+                localStorage.setItem(STORAGE_KEY, String(Date.now()));
+                showView("locked");
+                return;
+              }
               throw new Error(errBody.error || "Request failed (" + res.status + ")");
             }
 
